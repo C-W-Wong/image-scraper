@@ -1,0 +1,65 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Image Scraper</title>
+  <link rel="stylesheet" href="sidepanel.css">
+</head>
+<body>
+  <div class="container">
+    <!-- Header Section -->
+    <header class="header">
+      <h1 class="title">Image Scraper</h1>
+      <p class="subtitle">Extract images from the current page</p>
+    </header>
+
+    <!-- Controls Section -->
+    <div class="controls">
+      <button id="extractBtn" class="btn btn-primary">
+        <span class="btn-icon">🔍</span>
+        Extract Images
+      </button>
+
+      <div class="control-group">
+        <button id="selectAllBtn" class="btn btn-secondary" disabled>
+          Select All
+        </button>
+        <button id="deselectAllBtn" class="btn btn-secondary" disabled>
+          Deselect All
+        </button>
+      </div>
+
+      <button id="downloadBtn" class="btn btn-success" disabled>
+        <span class="btn-icon">⬇️</span>
+        Download Selected
+      </button>
+    </div>
+
+    <!-- Status Section -->
+    <div id="status" class="status">
+      <p class="status-text">Click "Extract Images" to scan the current page</p>
+    </div>
+
+    <!-- Image Counter -->
+    <div id="imageCounter" class="image-counter" style="display: none;">
+      <span id="selectedCount">0</span> selected of <span id="totalCount">0</span> images
+    </div>
+
+    <!-- Image Grid Section -->
+    <div id="imageGrid" class="image-grid">
+      <!-- Images will be dynamically inserted here -->
+    </div>
+
+    <!-- Loading Overlay -->
+    <div id="loadingOverlay" class="loading-overlay" style="display: none;">
+      <div class="spinner"></div>
+      <p>Extracting images...</p>
+    </div>
+  </div>
+
+  <!-- JSZip Library for creating ZIP files -->
+  <script src="jszip.min.js"></script>
+  <script src="sidepanel.js"></script>
+</body>
+</html>
